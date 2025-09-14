@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Professional Landing Page</title>
+
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#6b7280; --accent:#0b5cff;
+      --border:#e6e9ee; --ad-bg:#f1f5f9; --max-width:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg); color:#0b1220; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.45;
+    }
+
+    /* Top header */
+    header.topbar{
+      position:sticky; top:0; z-index:1000;
+      background:linear-gradient(90deg,#07112a 0%, #0b2545 100%);
+      color:white; padding:14px 20px; box-shadow:0 2px 8px rgba(6,10,30,0.12);
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{
+      width:44px;height:44px;border-radius:8px;background:white;color:var(--accent);
+      display:flex;align-items:center;justify-content:center;font-weight:700;
+      box-shadow:0 4px 10px rgba(11,92,255,0.14);
+    }
+    .brand .title{font-size:18px;font-weight:700}
+    nav.topnav{display:flex;gap:14px}
+    nav.topnav a{color:rgba(255,255,255,0.95); text-decoration:none; font-weight:600}
+    nav.topnav a:hover{text-decoration:underline}
+
+    /* Page grid: left ad | main | right ad */
+    .page{
+      display:grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap:20px;
+      max-width:var(--max-width);
+      margin:28px auto;
+      padding:0 16px;
+      align-items:start;
+    }
+
+    /* Adsidebars */
+    .ad-column{
+      background:linear-gradient(180deg,var(--ad-bg),#fff);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px;
+      position:sticky; top:96px; height:calc(100vh - 120px); overflow:auto;
+      box-shadow:0 6px 18px rgba(12,20,40,0.04);
+    }
+    .ad-column h4{margin:0 0 10px 0; font-size:15px; color:var(--muted)}
+    .ad-slot{
+      border:1px dashed #cfd8e3; background:linear-gradient(180deg,#fff,#fafbff);
+      padding:12px; margin-bottom:12px; text-align:center; border-radius:8px;
+      min-height:90px; display:flex; align-items:center; justify-content:center;
+      color:#334155; font-weight:600;
+    }
+    .ad-slot.small{min-height:60px}
+
+    /* Center content area */
+    .main{
+      min-height:400px; 
+    }
+
+    /* Decorative border around main content */
+    .main .frame{
+      border-radius:12px; background:var(--card); padding:18px; border:1px solid var(--border);
+      box-shadow:0 8px 30px rgba(11,37,88,0.04);
+    }
+
+    /* Hero */
+    .hero{
+      display:flex; gap:22px; align-items:center; padding:18px 8px;
+    }
+    .hero .copy{
+      flex:1;
+      padding-right:8px;
+    }
+    .hero h1{font-size:34px; margin:0 0 8px; color:#07112a}
+    .hero p{margin:0 0 16px; color:var(--muted)}
+    .hero .ctas{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      display:inline-block; padding:12px 18px; border-radius:8px; cursor:pointer; border:none;
+      font-weight:700; text-decoration:none;
+    }
+    .btn-primary{background:var(--accent); color:white; box-shadow:0 6px 18px rgba(11,92,255,0.18)}
+    .btn-ghost{background:transparent; color:var(--accent); border:2px solid rgba(11,92,255,0.08)}
+
+    .hero .visual{
+      width:320px; height:220px; border-radius:10px; background:linear-gradient(135deg,#ecf3ff,#fff);
+      display:flex; justify-content:center; align-items:center; border:1px solid var(--border);
+      box-shadow:0 8px 30px rgba(11,37,88,0.05);
+    }
+    .hero .visual svg{width:80%;height:auto;opacity:0.95}
+
+    /* Sections */
+    .section{margin-top:20px; padding:16px; border-radius:10px}
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .feature-card{background:#fff; border:1px solid var(--border); padding:14px; border-radius:10px; min-height:120px}
+    .feature-card h3{margin:0 0 8px; font-size:16px}
+    .feature-card p{margin:0;color:var(--muted); font-size:14px}
+
+    /* Blog list */
+    .posts{display:flex; flex-direction:column; gap:12px; margin-top:14px}
+    .post{display:flex; gap:14px; padding:12px; background:linear-gradient(180deg,#fff,#fcfdff); border-radius:10px; border:1px solid var(--border)}
+    .post .meta{flex:1}
+    .post .meta h4{margin:0 0 6px}
+    .post .meta p{margin:0;color:var(--muted);font-size:14px}
+    .post .thumb{width:160px; height:88px; border-radius:8px; background:linear-gradient(90deg,#eaf2ff,#ffffff); border:1px solid var(--border); display:flex; align-items:center;justify-content:center; font-weight:700; color:#0b5cff}
+
+    /* Pricing row (sample) */
+    .pricing-row{display:flex; gap:14px; margin-top:16px}
+    .plan{flex:1; background:#fff; border:1px solid var(--border); padding:14px; border-radius:10px; text-align:center}
+    .plan h3{margin:0 0 6px}
+    .plan .price{font-size:22px; font-weight:800; margin:10px 0}
+
+    /* FAQ/contact */
+    .two-col{display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:16px}
+    form.contact-form{background:#fff;border:1px solid var(--border); padding:14px; border-radius:10px}
+    form.contact-form input, form.contact-form textarea{width:100%; padding:10px;border-radius:8px;border:1px solid #d7dee9;margin-bottom:10px}
+
+    /* Footer */
+    footer.sitefoot{max-width:var(--max-width); margin:26px auto; padding:18px; text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .page{grid-template-columns: 1fr; padding:0 12px}
+      .ad-column{position:static;height:auto; order:3}
+      .ad-column.right{order:4}
+      .main{order:2}
+      .hero{flex-direction:column; align-items:flex-start}
+      .hero .visual{width:100%; height:180px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media (max-width:680px){
+      .features{grid-template-columns:1fr}
+      .brand .title{display:none}
+      nav.topnav{display:none}
+    }
+
+    /* small UI niceties */
+    .muted{color:var(--muted); font-size:13px}
+    .kicker{color:var(--accent); font-weight:700; font-size:13px; margin-bottom:8px}
+
+    /* simple focus states */
+    a:focus, button:focus, input:focus, textarea:focus {outline:3px solid rgba(11,92,255,0.12); outline-offset:2px}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar" role="banner" aria-label="Top navigation">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div>
+        <div class="title">MyBrand</div>
+        <div class="muted" style="font-size:12px">Professional landing template</div>
+      </div>
+    </div>
+
+    <nav class="topnav" role="navigation" aria-label="Main nav">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#posts">Articles</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PAGE GRID -->
+  <div class="page">
+
+    <!-- LEFT ADS (sticky) -->
+    <aside class="ad-column left" aria-label="Left advertisements">
+      <h4>Sponsored</h4>
+      <div class="ad-slot" title="300x250 placeholder">
+        <!-- INSERT AD CODE HERE (e.g., Google AdSense code) -->
+        300×250 Ad Placeholder
+      </div>
+      <div class="ad-slot small">160×600 Ad</div>
+      <div class="ad-slot">Text / Affiliate Box</div>
+      <div style="margin-top:auto; font-size:12px; color:var(--muted)">
+        Tip: Replace placeholders with ad provider's JS snippets.
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="home">
+      <div class="frame">
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+          <div class="copy">
+            <div class="kicker">LAUNCHING SOON</div>
+            <h1>Beautiful, fast & ad-ready landing page</h1>
+            <p class="muted">A single-file professional landing page with multiple ad slots, article teasers and a contact form — ready to customize and publish.</p>
+
+            <div class="ctas">
+              <a href="#pricing" class="btn btn-primary">Get Started</a>
+              <a href="#posts" class="btn btn-ghost">See Articles</a>
+            </div>
+
+            <!-- Email capture (no backend) -->
+            <form id="heroForm" style="margin-top:14px; display:flex; gap:8px; max-width:520px;">
+              <input type="email" placeholder="Your email" required style="flex:1; padding:10px; border-radius:8px; border:1px solid #dbe6ff" />
+              <button class="btn btn-primary" type="submit">Notify Me</button>
+            </form>
+          </div>
+
+          <div class="visual" aria-hidden="true">
+            <!-- Simple SVG illustration -->
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration">
+              <rect x="6" y="10" width="108" height="60" rx="8" fill="#eaf3ff"></rect>
+              <rect x="16" y="22" width="88" height="10" rx="3" fill="#fff"></rect>
+              <rect x="16" y="38" width="60" height="10" rx="3" fill="#fff"></rect>
+              <rect x="16" y="54" width="44" height="8" rx="3" fill="#fff"></rect>
+            </svg>
+          </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="section">
+          <div class="kicker">FEATURES</div>
+          <h2 style="margin-top:6px">What makes this template great</h2>
+
+          <div class="features" style="margin-top:12px">
+            <div class="feature-card">
+              <h3>Ad-ready layout</h3>
+              <p>Multiple sticky ad slots on both sides so you can monetize without harming content flow.</p>
+            </div>
+
+            <div class="feature-card">
+              <h3>Fast & Responsive</h3>
+              <p>Simple CSS-only layout that performs well on mobile and desktop without heavy JS.</p>
+            </div>
+
+            <div class="feature-card">
+              <h3>Single-file</h3>
+              <p>All markup, style and micro-interactions in one HTML file — easy to move and publish.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- POSTS / ARTICLES -->
+        <section id="posts" class="section">
+          <div class="kicker">INSIGHTS</div>
+          <h2 style="margin-top:6px">Latest articles & tutorials</h2>
+
+          <div class="posts">
+            <article class="post" aria-labelledby="post1-title">
+              <div class="meta">
+                <h4 id="post1-title">How to optimize landing pages for conversion</h4>
+                <p class="muted">Sep 14, 2025 · 6 min read</p>
+                <p class="muted">Short actionable tips on layout, CTAs, and ad placement to keep conversions high.</p>
+                <p style="margin-top:8px"><a href="#" class="btn btn-ghost" style="padding:8px 12px;">Read more</a></p>
+              </div>
+              <div class="thumb">IMG</div>
+            </article>
+
+            <article class="post" aria-labelledby="post2-title">
+              <div class="meta">
+                <h4 id="post2-title">Balancing ads & UX: a practical guide</h4>
+                <p class="muted">Aug 28, 2025 · 7 min read</p>
+                <p class="muted">Best practices for ad density, sizes and placement to protect user experience.</p>
+                <p style="margin-top:8px"><a href="#" class="btn btn-ghost" style="padding:8px 12px;">Read more</a></p>
+              </div>
+              <div class="thumb">IMG</div>
+            </article>
+
+            <article class="post" aria-labelledby="post3-title">
+              <div class="meta">
+                <h4 id="post3-title">Speed tips: make pages load in under 1s</h4>
+                <p class="muted">Jul 11, 2025 · 5 min read</p>
+                <p class="muted">Simple front-end tweaks that reduce layout shifts and improve Core Web Vitals.</p>
+                <p style="margin-top:8px"><a href="#" class="btn btn-ghost" style="padding:8px 12px;">Read more</a></p>
+              </div>
+              <div class="thumb">IMG</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing" class="section">
+          <div class="kicker">PRICING</div>
+          <h2 style="margin-top:6px">Plans for every stage</h2>
+
+          <div class="pricing-row">
+            <div class="plan">
+              <h3>Basic</h3>
+              <div class="price">$9<span style="font-size:13px">/mo</span></div>
+              <p class="muted">Starter features, 1 website, basic support</p>
+              <p style="margin-top:10px"><a class="btn btn-primary" href="#contact">Choose</a></p>
+            </div>
+            <div class="plan">
+              <h3>Pro</h3>
+              <div class="price">$29<span style="font-size:13px">/mo</span></div>
+              <p class="muted">Advanced analytics, priority support</p>
+              <p style="margin-top:10px"><a class="btn btn-primary" href="#contact">Choose</a></p>
+            </div>
+            <div class="plan">
+              <h3>Enterprise</h3>
+              <div class="price">$99<span style="font-size:13px">/mo</span></div>
+              <p class="muted">Custom integration & white glove migration</p>
+              <p style="margin-top:10px"><a class="btn btn-primary" href="#contact">Contact</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ + CONTACT -->
+        <section class="section">
+          <div class="two-col">
+            <div>
+              <div class="kicker">FAQ</div>
+              <h3 style="margin-top:6px">Common questions</h3>
+              <details style="margin-top:8px"><summary style="font-weight:700">How do I place ads?</summary><p class="muted" style="margin-top:6px">Replace the ad placeholders in the left/right columns with your ad-provider code (e.g., AdSense snippet).</p></details>
+              <details style="margin-top:8px"><summary style="font-weight:700">Is this responsive?</summary><p class="muted" style="margin-top:6px">Yes — sidebars collapse below content on small screens automatically.</p></details>
+              <details style="margin-top:8px"><summary style="font-weight:700">Can I convert this to multiple pages?</summary><p class="muted" style="margin-top:6px">Yes — split sections into separate HTML files and link them via the header nav.</p></details>
+            </div>
+
+            <div>
+              <div class="kicker">CONTACT</div>
+              <h3 style="margin-top:6px">Get in touch</h3>
+              <form class="contact-form" id="contactForm" onsubmit="return false">
+                <input type="text" id="name" placeholder="Full name" required />
+                <input type="email" id="email" placeholder="Email address" required />
+                <textarea id="message" rows="5" placeholder="Your message" required></textarea>
+                <button type="submit" class="btn btn-primary" id="sendBtn">Send message</button>
+                <p id="sendStatus" class="muted" style="margin-top:10px; display:none">Message sent (demo)</p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- RIGHT ADS -->
+    <aside class="ad-column right" aria-label="Right advertisements">
+      <h4>More Ads</h4>
+      <div class="ad-slot">300×600 Ad Placeholder</div>
+      <div class="ad-slot small">728×90 Banner</div>
+      <div class="ad-slot">Affiliate Box</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:auto">Tip: Use responsive ad tags for best results on mobile.</div>
+    </aside>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="sitefoot" role="contentinfo">
+    <small>© 2025 MyBrand • Built with a single HTML file • Replace ad placeholders with real ad tags</small>
+  </footer>
+
+  <script>
+    // Simple demo interactions (no backend)
+    document.getElementById('heroForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thanks! We will notify you (demo).');
+      this.reset();
+    });
+
+    document.getElementById('contactForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('sendStatus').style.display = 'block';
+      setTimeout(()=>{ document.getElementById('sendStatus').innerText = 'Demo: your message was received.'; }, 600);
+      this.reset();
+    });
+
+    // Small accessibility: anchor smooth scroll
+    (function(){ document.documentElement.style.scrollBehavior = 'smooth'; })();
+  </script>
+
+</body>
+</html>
